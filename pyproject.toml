@@ -1,0 +1,31 @@
+[project]
+name = "argenai-dcgan-cifar10"
+version = "0.1.0"
+description = "Conditional DCGAN on CIFAR-10 (AR and Generative AI lab)"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch>=2.4,<2.6",
+    "torchvision>=0.19,<0.21",
+    "numpy>=1.26,<3",
+    "matplotlib>=3.8",
+    "tqdm>=4.66",
+    "jupyter>=1.0",
+    "ipykernel>=6.29",
+    "pillow>=10.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/argenai"]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
